@@ -1,0 +1,7 @@
+.off-canvas-menu {
+    --bs-offcanvas-width: 591px;
+    
+    @media (max-width: 768px) {
+        --bs-offcanvas-width: 100vw;
+    }
+}

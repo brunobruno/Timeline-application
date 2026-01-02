@@ -1,0 +1,148 @@
+<h3 class="fw-bold">Work Orders</h3>
+
+<div class="time-select-wrapper d-flex align-items-center gap-2">
+    <label class="select-label" for="timeScale">Timescale</label>
+    <ng-select
+        id="timeScale"
+        class="form-select select-sm"
+        name="timeScale"
+        [formControl]="timeScaleControl"
+        [clearable]="false"
+        [searchable]="false"
+        aria-label="Time scale selection">
+        @for (option of timeScaleOptions; track option.value) {
+            <ng-option [value]="option.value">{{ option.label }}</ng-option>
+        }
+    </ng-select>
+</div>
+
+<full-calendar #calendar [options]="calendarOptions"></full-calendar>
+
+<ng-template #content let-offcanvas>
+  <div class="offcanvas-header d-flex justify-content-between align-items-center border-bottom">
+    <div>
+        <h4 class="offcanvas-title">Work Order details</h4>
+        <p class="m-0">Specify the dates, names and status for this order</p>
+    </div>
+    <div class="d-flex">
+        <button
+            type="button"
+            class="btn btn-outline-secondary me-2"
+            (click)="resetEditMode(); offcanvas.close('Close click')"
+            aria-label="Cancel work order">
+            Cancel
+        </button>
+        <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="workOrderForm.invalid"
+            (click)="submitForm()"
+            [attr.aria-label]="isEditMode ? 'Update work order' : 'Create work order'">
+            {{isEditMode ? 'Update' : 'Create'}}
+        </button>
+    </div>
+  </div>
+  <div class="offcanvas-body">
+    <form 
+        [formGroup]="workOrderForm"
+        (ngSubmit)="submitForm()"
+        novalidate>
+      <div class="mb-3">
+        <label class="form-label" for="workOrderName">Work Order Name</label>
+        <input
+            id="workOrderName"
+            type="text"
+            class="form-control"
+            formControlName="workOrderName"
+            placeholder="Enter work order name"
+            aria-describedby="workOrderNameError"
+            aria-required="true">
+        @if(workOrderForm.get('workOrderName')?.invalid && workOrderForm.get('workOrderName')?.touched){
+            <div id="workOrderNameError" class="text-danger" role="alert">
+                Work order name is required
+            </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="status">Status</label>
+        <ng-select 
+            id="status"
+            formControlName="status"         
+            class="form-select regular-select"
+            [clearable]="false"
+            [searchable]="false"
+            aria-label="Work order status"
+            aria-describedby="statusError"
+            aria-required="true">
+            <!-- Custom template for selected value -->
+            <ng-template ng-label-tmp>
+                <span class="badge status-{{selectedStatusValue}}">{{selectedStatusLabel}}</span>
+            </ng-template>
+            
+            @for (status of statusOptions; track status.value) {
+                <ng-option [value]="status.value">{{status.label}}</ng-option>
+            }
+        </ng-select>
+        @if(workOrderForm.get('status')?.invalid && workOrderForm.get('status')?.touched){
+            <div id="statusError" class="text-danger" role="alert">
+                Status is required
+            </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="startDate">Start Date</label>
+        <div class="input-group">
+          <input
+            id="startDate"
+            class="form-control"
+            placeholder="dd.mm.yyyy"
+            formControlName="startDate"
+            ngbDatepicker
+            #startDatePicker="ngbDatepicker"
+            (dateSelect)="resetDatesError()"
+            (click)="startDatePicker.toggle()"
+            aria-describedby="startDateError"
+            aria-required="true">
+        </div>
+        @if(workOrderForm.get('startDate')?.invalid && workOrderForm.get('startDate')?.touched){
+            <div id="startDateError" class="text-danger" role="alert">
+                Start date is required
+            </div>
+        }
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="endDate">End Date</label>
+        <div class="input-group">
+          <input
+            id="endDate"
+            class="form-control"
+            placeholder="dd.mm.yyyy"
+            formControlName="endDate"
+            ngbDatepicker
+            #endDatePicker="ngbDatepicker"
+            (dateSelect)="resetDatesError()"
+            (click)="endDatePicker.toggle()"
+            aria-describedby="endDateError endDateValidationErrors"
+            aria-required="true">
+        </div>
+        @if(workOrderForm.get('endDate')?.invalid && workOrderForm.get('endDate')?.touched){
+            <div id="endDateError" class="text-danger" role="alert">
+                End date is required
+            </div>
+        }
+        <div id="endDateValidationErrors">
+            @if(endDateError){
+                <small class="text-danger" role="alert">End date must be after start date</small>
+            }
+            @if(overlapError){
+                <small class="text-danger" role="alert">Dates cannot overlap with other work orders</small>
+            }
+        </div>
+      </div>
+      
+    </form>
+  </div>
+</ng-template>

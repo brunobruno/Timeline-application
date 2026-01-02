@@ -1,0 +1,137 @@
+@use '_variables' as vars;
+
+.dropmenu-shadow {
+    box-shadow: 
+        rgba(104, 113, 150, 0.1) 0 0 0 1px,
+        rgba(200, 207, 233, 1) 0 2.5px 3px -1.5px,
+        rgba(216, 220, 235, 1) 0 4.5px 5px -1px;
+}
+
+.dropdown-menu{
+    border: 0;
+    position:absolute;
+    z-index: 1000;
+    .primary{
+        color: vars.$color-primary-blue;
+    }
+    @extend .dropmenu-shadow;
+}
+
+.dropdown-btn {
+    background-image: url('/assets/img/three-dots.svg');
+    background-repeat: no-repeat;
+    background-position: center;
+    width: vars.$size-dropdown-icon;
+    height: vars.$size-dropdown-icon;
+    transition: vars.$transition-dropdown;
+    opacity: vars.$opacity-dropdown-btn;
+    background-color: vars.$color-dropdown-bg;
+    margin-right: 5px;
+}
+
+.time-select-wrapper{
+
+    .dropdown-menu{
+        width: 200px;
+    }
+    margin-bottom: 5px;
+    margin-top: 20px;
+    width: 150px;
+    height: 21px;
+    padding-left: 5px;
+    border-radius: vars.$radius-badge;
+    background-color: rgba(241, 243, 248, 0.75);
+    position:relative;
+    @extend .dropdown-menu;
+    
+    .ng-select{
+        padding: 0;
+        width: 80px;
+        font-size: vars.$font-size-slot;
+        
+        .ng-value-container {
+            .ng-value{
+                color: vars.$color-primary-blue;
+                padding-left: 5px;
+                padding-right: 5px;
+                font-weight: vars.$font-weight-medium;
+            }
+        }
+    }
+
+    .ng-dropdown-panel{
+        margin-left: -72px;
+        background-color: vars.$color-bg-white;
+        padding: 10px;
+        @extend .dropdown-menu;
+    }
+    
+    .ng-option{
+        font-size: vars.$font-size-badge;
+        padding: 5px;
+        font-weight: vars.$font-weight-medium;
+        
+        &:hover, &.ng-option-selected{
+            color: vars.$color-primary-blue;
+        }
+    }
+
+    .select-label{
+        font-size: vars.$font-size-badge;
+    }
+}
+
+.regular-select {
+    // Selected value as badge
+    .ng-value{
+        .badge {
+            border-radius: vars.$radius-badge;
+            text-transform: capitalize;
+            font-size: vars.$font-size-badge;
+            font-weight: vars.$font-weight-medium;
+            padding: 2px 8px;
+            display: inline-block;
+            
+            &.status-open {
+                background-color: vars.$color-open-badge;
+                color: vars.$color-primary-blue;
+            }
+            
+            &.status-in-progress {
+                background-color: vars.$color-in-progress-badge;
+                color: vars.$color-primary-blue;
+            }
+            
+            &.status-complete {
+                background-color: vars.$color-complete-badge;
+                color: vars.$color-complete-text;
+            }
+            
+            &.status-blocked {
+                background-color: vars.$color-blocked-badge;
+                color: vars.$color-blocked-text;
+            }
+        }
+    }
+    
+    .ng-option{
+        &:hover, &.ng-option-selected{
+            color: vars.$color-primary-blue;
+        }
+    }
+    
+    .ng-dropdown-panel{
+        background-color: vars.$color-bg-white;
+        padding: 10px;
+        font-size: vars.$font-size-badge;
+        font-weight: vars.$font-weight-medium;
+        margin-left: -12px;
+        margin-top: 10px;
+        
+        .ng-option{
+            margin-bottom: 5px;
+        }
+        
+        @extend .dropmenu-shadow;
+    }
+}

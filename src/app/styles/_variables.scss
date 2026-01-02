@@ -1,0 +1,90 @@
+// Timeline Color Variables
+
+// Primary Colors
+$color-primary-dark: #030929;
+$color-primary-blue: #3E40DB;
+$color-secondary-gray: #687196;
+
+//Badge Sizes
+$height-status-badge: 22px;
+
+//Dropdown
+$color-dropdown-bg: rgba(216, 220, 235, 1);
+$color-dropdown-text: #D8DCEB;
+$size-dropdown-icon: 20px;
+
+// Status Colors - Blocked
+$color-blocked-text: #B13600;
+$color-blocked-bg: #FCEEB5;
+$color-blocked-badge: #FCEEB5;
+$color-blocked-light: rgba(255, 252, 241, 1);
+$color-blocked-shadow: rgba(255, 245, 207, 1);
+
+// Status Colors - Open
+$color-open-bg: rgb(192, 220, 255);
+$color-open-badge: #a4c7f3;
+$color-open-shadow: rgba(222, 224, 255, 1);
+
+// Status Colors - In Progress
+$color-in-progress-bg: rgba(237, 238, 255, 1);
+$color-in-progress-badge: #D6D8FF;
+$color-in-progress-shadow: rgba(222, 224, 255, 1);
+
+// Status Colors - Complete
+$color-complete-bg: rgba(248, 255, 243, 1);
+$color-complete-badge: #D1FAB3;
+$color-complete-text: #08A268;
+$color-complete-shadow: rgba(209, 250, 179, 1);
+
+// UI Colors
+$color-border-light: #e9ecef;
+$color-bg-white: #ffffff;
+$color-border-header: rgba(230, 235, 240, 1);
+$color-hover-lane: rgba(238, 240, 255, 1);
+
+// Today Indicator Colors
+$color-today-indicator: rgba(212, 215, 255, 1);
+$color-today-bg: rgba(212, 215, 255, 1);
+$color-today-text: rgba(62, 64, 219, 1);
+
+// Opacity Values
+$opacity-header-toolbar: 0.5;
+$opacity-dropdown-btn: 0;
+
+// Transition Values
+$transition-dropdown: 0.3s;
+
+// Border Radius
+$radius-event: 8px;
+$radius-badge: 5px;
+$radius-today: 0 10px 10px 10px;
+
+// Font Sizes
+$font-size-header: 14px;
+$font-size-slot: 13px;
+$font-size-badge: 14px;
+$font-size-today: 14px;
+
+// Font Weights
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+
+// Spacing
+$spacing-cell-cushion: 18px 25px;
+$spacing-today-padding: 5px;
+
+// Dimensions
+$height-header: 35px;
+$height-slot-frame: 35px;
+$height-event-min: 38px;
+$height-today: 22px;
+$width-today: 55px;
+$line-height-today: 14px;
+$margin-event-top: 10px;
+
+// Z-index
+$z-index-lane: 1;
+
+// Border Width
+$border-width-today: 2px;

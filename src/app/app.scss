@@ -1,0 +1,19 @@
+
+* {
+    font-family: "Circular-Std", sans-serif!important;
+}
+
+.header{
+    height:50px;
+    display: flex;
+    align-items: center;
+    margin-bottom:50px;
+
+    .brand {
+        height: 10px;
+        width: 80px;
+        background-image: url('/assets/img/logo.png');
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+}

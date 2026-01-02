@@ -1,0 +1,205 @@
+// FullCalendar Timeline Styles
+@use '_variables' as vars;
+
+.fc {
+    height: calc(100vh - 200px);
+
+    td {
+        border-top: 0;
+    }
+    
+    fc-header-toolbar {
+        opacity: vars.$opacity-header-toolbar;
+    }
+    
+    .fc-timeline-header-row {
+        
+        .fc-timeline-slot-frame {
+            max-height: vars.$height-slot-frame;
+            border-bottom: 1px solid vars.$color-border-light;
+            position: relative;
+            background-color: vars.$color-bg-white;
+            z-index: 5;
+        }
+    }
+    
+    .fc-timeline-header {
+        height: vars.$height-header;
+        border-bottom: vars.$color-border-header 1px solid;
+    }
+    
+    .fc-datagrid-header {
+        .fc-timeline-slot-frame, .fc-datagrid-cell-frame {
+            max-height: vars.$height-slot-frame;
+        }
+    }
+
+    .fc-datagrid-cell-frame {
+        .fc-datagrid-cell-cushion {
+            padding: vars.$spacing-cell-cushion;
+            font-size: vars.$font-size-header;
+            font-weight: vars.$font-weight-medium;
+            color: vars.$color-primary-dark;
+
+            @media (max-width: 768px) {
+                font-size: 12px;
+                padding: 20px 5px;
+            }
+        }
+    }
+    
+    .fc-timeline-lane {
+        border-bottom: 0;
+        
+        .fc-timeline-lane-frame {
+            z-index: vars.$z-index-lane;
+            transition:0.3s;
+
+            &:hover {
+                background-color: vars.$color-hover-lane;
+                &:after{
+                    content: '';
+                    position: absolute;
+                    width: 100%;
+                    height: calc(100vh - 200px);
+                    opacity:0.5;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background-color: vars.$color-hover-lane;
+                    pointer-events: none;
+                }
+            }
+        }
+    }
+
+    .fc-resource-timeline-divider {
+        visibility: hidden;
+    }
+    
+    .fc-event-time {
+        display: none;
+    }
+
+    .fc-scroller{
+        overflow-x:auto!important;
+    }
+
+    .fc-event-title{
+       text-overflow: ellipsis; 
+    }
+    
+    .fc-scrollgrid {
+        .fc-timeline-header-row {
+            .fc-timeline-slot{
+                border-color:transparent;
+            }
+            .fc-timeline-slot-cushion {
+                color: vars.$color-secondary-gray;
+                width: 100%;
+                text-decoration: none;
+                font-size: vars.$font-size-slot;
+                font-weight: vars.$font-weight-medium;
+            }
+        }
+        
+        .fc-event {
+            border-radius: vars.$radius-event;
+            border: 0;
+            margin-top: vars.$margin-event-top;
+            min-height: vars.$height-event-min;
+            color: vars.$color-primary-dark;
+            font-weight: vars.$font-weight-medium;
+
+            .fc-event-title {
+                color: vars.$color-primary-dark;
+            }
+            
+            &.blocked {
+                background-color: vars.$color-blocked-light;
+                box-shadow: vars.$color-blocked-shadow 0 0 0 1px;
+            }
+            
+            &.open {
+                background-color: vars.$color-open-bg;
+                box-shadow: vars.$color-open-shadow 0 0 0 1px;
+            }
+            
+            &.in-progress {
+                background-color: vars.$color-in-progress-bg;
+                box-shadow: vars.$color-in-progress-shadow 0 0 0 1px;
+            }
+            
+            &.complete {
+                background-color: vars.$color-complete-bg;
+                box-shadow: vars.$color-complete-shadow 0 0 0 1px;
+            }
+            
+            &:hover {
+                .dropdown-btn {
+                    opacity: 0.9;
+                }
+            }
+        }
+        
+        .event-actions {
+            height: vars.$height-status-badge;
+            .badge {
+                border-radius: vars.$radius-badge;
+                text-transform: capitalize;
+                font-size: vars.$font-size-badge;
+                height: vars.$height-status-badge;
+                font-weight: vars.$font-weight-semibold;
+                
+                &.blocked {
+                    color: vars.$color-blocked-text;
+                    background-color: vars.$color-blocked-badge;
+                }
+                
+                &.open {
+                    background-color: vars.$color-open-badge;
+                    color: vars.$color-primary-blue;
+                }
+                
+                &.in-progress {
+                    background-color: vars.$color-in-progress-badge;
+                    color: vars.$color-primary-blue;
+                }
+                
+                &.complete {
+                    background-color: vars.$color-complete-badge;
+                    color: vars.$color-complete-text;
+                }
+            }
+        }
+    }
+    
+    .fc-timeline-now-indicator-container {
+        
+        .fc-timeline-now-indicator-line {
+            border-width: vars.$border-width-today;
+            border-color: vars.$color-today-indicator;
+            &:before {
+                content: "Today";
+                font-size: vars.$font-size-today;
+                position: absolute;
+                height: vars.$height-today;
+                font-weight: vars.$font-weight-semibold;
+                width: vars.$width-today;
+                line-height: vars.$line-height-today;
+                top: -3px;
+                left: 0;
+                background-color: vars.$color-today-bg;
+                padding: vars.$spacing-today-padding;
+                color: vars.$color-today-text;
+                border-radius: vars.$radius-today;
+            }
+        }
+    }
+
+    .fc-license-message {
+        display: none;
+    }
+}
+
